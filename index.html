@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>myudae</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Patrick Hand', cursive;
+    background: linear-gradient(135deg, #ffd6e0, #c8f7ff);
+    text-align: center;
+    overflow-x: hidden;
+    color: #333;
+}
+
+h1 {
+    margin-top: 50px;
+    font-size: 3em;
+    animation: bounce 2s infinite;
+    user-select: none;
+}
+
+p {
+    font-size: 1.3em;
+    animation: fadeIn 2s ease-in-out;
+    user-select: none;
+}
+
+img {
+    width: 250px;
+    margin-top: 30px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+    animation: wiggle 1.5s ease-in-out infinite;
+    user-select: none;
+}
+
+video {
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin: 10px;
+}
+
+button {
+    margin: 10px 5px;
+    padding: 12px 28px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 25px;
+    background: #ff8fab;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s;
+    user-select: none;
+    box-shadow: 0 4px 8px rgba(255, 140, 150, 0.6);
+}
+
+button:hover {
+    background-color: #ff6a7a;
+    transform: scale(1.05);
+}
+
+#motivasi {
+    margin-top:30px; 
+    font-size:1.2em; 
+    color:#5a2d4c; 
+    font-style:italic; 
+    max-width:500px; 
+    margin-left:auto; 
+    margin-right:auto;
+    line-height:1.5;
+    opacity:0;
+    transition: opacity 2s ease-in-out;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 10px 0;
+    font-size: 1em;
+    color: #b55e6f;
+    user-select: none;
+}
+
+@keyframes bounce { 
+    0%,100% { transform: translateY(0);} 
+    50% { transform: translateY(-20px);} 
+}
+
+@keyframes wiggle {
+    0% { transform: rotate(-5deg);}
+    50% { transform: rotate(5deg);}
+    100% { transform: rotate(-5deg);}
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; } 
+    to { opacity: 1; } 
+}
+
+/* Confetti styles */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #ff6a7a;
+    top: 0;
+    left: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg);}
+    100% { transform: translateY(600px) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<!-- Musik -->
+<audio id="bg-music" autoplay loop>
+    <source src="musik.mp3" type="audio/mpeg" />
+    Browser kamu tidak mendukung audio.
+</audio>
+
+<div id="content">
+    <h1>Haiii Nadet 💕</h1>
+    <p>Website paling lucu dan gemoy buatan gw 😆✨</p>
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="lucu" />
+    <br />
+    <button onclick="kejutan()">Klik Aku Dong 😜</button>
+    <br />
+    <button onclick="showNadet()">Lihat Nadet 🐱</button>
+</div>
+
+<div id="motivasi"></div>
+<footer>✨ we loves you! -onekif💖</footer>
+
+<script>
+// FOTO & VIDEO
+const nadetPhotos = ["images/nadet1.JPEG","images/nadet2.JPEG","images/nadet3.JPEG"];
+const nadetVideos = ["videos/video1.mp4","videos/video2.mp4","videos/video3.mp4","videos/video4.mp4","videos/video5.mp4"];
+
+// LONG FRIENDLY HARU+HAPPY ID+EN
+const longQuote = "Hai Nadet, sometimes life feels heavy and everything seems tricky, tapi percayalah, setiap little step yang kamu lakukan itu berarti. Kadang kita down, kadang kita happy, and that’s totally okay. Yang penting kamu tetap maju, smile little by little, and never forget how far you’ve come. Hari ini mungkin penuh cerita, tapi juga penuh kesempatan untuk laugh, learn, and grow. Jadi tarik napas, enjoy the moment, and just keep being your awesome self — kamu hebat, kamu bisa, and everything will be okay 💖✨";
+
+const motivasiDiv = document.getElementById('motivasi');
+
+window.onload = () => {
+    motivasiDiv.textContent = longQuote;
+    motivasiDiv.style.opacity = 1;
+};
+
+// KEJUTAN
+function kejutan() {
+    alert("Yeay! Kamu dapet pelukan virtual dari onekif 🤗💖");
+    launchConfetti();
+}
+
+// Volume musik
+document.getElementById('bg-music').volume = 0.3;
+
+// HALAMAN NADET
+function showNadet() {
+    const content = document.getElementById('content');
+    const randomIndex = Math.floor(Math.random() * nadetPhotos.length);
+
+    let videoHTML = nadetVideos.map(src => `
+        <video src="${src}" width="300" controls muted autoplay loop preload="metadata"></video>
+    `).join("");
+
+    content.innerHTML = `
+        <h1>Ini Nadet! 💖</h1>
+        <img src="${nadetPhotos[randomIndex]}" alt="Nadet lucu" />
+        <br />
+        <button onclick="nextPhoto()">Lihat Foto Lain 🐾</button>
+        <br /><br />
+        <button onclick="playAllVideos()">Play All 🎬</button>
+        <button onclick="pauseAllVideos()">Pause All ⏸️</button>
+        <button onclick="shuffleVideos()">Shuffle 🎲</button>
+        <button onclick="unmuteVideos()">Unmute 🔊</button>
+        <div>${videoHTML}</div>
+        <br />
+        <button onclick="goHome()">Kembali ke Home 🏠</button>
+    `;
+
+    // pastikan video autoplay di semua browser
+    document.querySelectorAll("#content video").forEach(v => v.play());
+}
+
+// FOTO ACak
+function nextPhoto() {
+    const content = document.getElementById('content');
+    const img = content.querySelector('img');
+    const randomIndex = Math.floor(Math.random() * nadetPhotos.length);
+    img.src = nadetPhotos[randomIndex];
+}
+
+// VIDEO CONTROL
+function playAllVideos() {
+    document.querySelectorAll("#content video").forEach(v => v.play());
+}
+function pauseAllVideos() {
+    document.querySelectorAll("#content video").forEach(v => v.pause());
+}
+function shuffleVideos() {
+    const videosDiv = document.querySelector("#content div");
+    const videos = Array.from(videosDiv.querySelectorAll("video"));
+    const shuffled = videos.sort(() => Math.random() - 0.5);
+    videosDiv.innerHTML = "";
+    shuffled.forEach(v => videosDiv.appendChild(v));
+}
+function unmuteVideos() {
+    document.querySelectorAll("#content video").forEach(v => v.muted = false);
+}
+
+// KEMBALI KE HOME
+function goHome() {
+    const content = document.getElementById('content');
+    content.innerHTML = `
+        <h1>Haiii Ini Website Nadet 💕</h1>
+        <p>Website paling lucu dan gemoy sedunia 😆✨</p>
+        <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="lucu" />
+        <br />
+        <button onclick="kejutan()">Klik Aku Dong 😜</button>
+        <br />
+        <button onclick="showNadet()">Lihat Nadet 🐱</button>
+    `;
+}
+
+// CONFETTI FUN
+function launchConfetti() {
+    for(let i=0;i<30;i++){
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random()*window.innerWidth + "px";
+        confetti.style.backgroundColor = `hsl(${Math.random()*360},70%,60%)`;
+        document.body.appendChild(confetti);
+        setTimeout(()=> confetti.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
